@@ -36,7 +36,7 @@ function App() {
             <div className="footer-divider"></div>
             <div className="footer-bottom">
               <p>© {new Date().getFullYear()} Movie Matrix. All rights reserved.</p>
-              <p className="footer-credits">Powered by TMDB API & YouTube.</p>
+              <p className="footer-credits">Powered by B.Satya</p>
             </div>
           </div>
         </footer>

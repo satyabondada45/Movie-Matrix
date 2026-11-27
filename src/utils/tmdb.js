@@ -1,11 +1,11 @@
-const API_KEY = import.meta.env.VITE_TMDB_KEY || import.meta.env.VITE_TMDB_API_KEY || import.meta.env.VITE_API_KEY;
+const API_KEY = import.meta.env.VITE_TMDB_KEY;
 const BASE_URL = 'https://api.themoviedb.org/3';
 const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p';
 
 function checkApiKey() {
   if (!API_KEY) {
     throw new Error(
-      'Movie API key is missing. Set VITE_TMDB_KEY, VITE_TMDB_API_KEY, or VITE_API_KEY in the project-root .env file.'
+      'Movie API key is missing. Ensure VITE_TMDB_KEY is set in the project-root .env file and restart the dev server.'
     );
   }
 }

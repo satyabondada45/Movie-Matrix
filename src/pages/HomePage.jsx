@@ -44,8 +44,8 @@ export default function HomePage() {
       const results = Array.isArray(data?.results) ? data.results : [];
       setMovies(results.slice(0, 18));
     } catch (err) {
-      console.error('Failed to load movies:', err);
-      setError(err instanceof Error ? err.message : 'Unable to load movies right now.');
+      console.error('Failed to load trending movies:', err);
+      setError('Unable to load movies right now. Please try again.');
       setMovies([]);
     } finally {
       setLoading(false);
@@ -66,7 +66,7 @@ export default function HomePage() {
       setMovies(results);
     } catch (err) {
       console.error('Search error:', err);
-      setError(err instanceof Error ? err.message : 'Unable to load search results.');
+      setError('Unable to load search results. Please try again.');
       setMovies([]);
     } finally {
       setLoading(false);
@@ -84,10 +84,13 @@ export default function HomePage() {
 
   const handleClearSearch = () => {
     setSearch('');
-    setSearchParams({});
     setIsSearching(false);
     setCurrentQuery('');
-    loadCategoryMovies(activeCategory);
+    if (searchParams.get('q')) {
+      setSearchParams({});
+    } else {
+      loadCategoryMovies(activeCategory);
+    }
   };
 
   const handleCategoryChange = (category) => {
@@ -112,11 +115,6 @@ export default function HomePage() {
     <div className="home-page-container">
       {/* Hero Section */}
       <section className="hero-section">
-        <div className="hero-badge-pill">
-          <span className="pulsing-dot"></span>
-          <span>Next-Gen Cinema Discovery</span>
-        </div>
-
         <h1 className="title">
           Movie <span>Matrix</span>
         </h1>
@@ -170,19 +168,19 @@ export default function HomePage() {
               className={`category-pill ${activeCategory === 'trending' ? 'active' : ''}`}
               onClick={() => handleCategoryChange('trending')}
             >
-              🔥 Trending This Week
+              Trending This Week
             </button>
             <button
               className={`category-pill ${activeCategory === 'popular' ? 'active' : ''}`}
               onClick={() => handleCategoryChange('popular')}
             >
-              ⭐ Popular Now
+              Popular Now
             </button>
             <button
               className={`category-pill ${activeCategory === 'top_rated' ? 'active' : ''}`}
               onClick={() => handleCategoryChange('top_rated')}
             >
-              🏆 Top Rated
+              Top Rated
             </button>
           </div>
         )}
